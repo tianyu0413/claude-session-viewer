@@ -1,2 +1,6 @@
 /session/
 .DS_Store
+
+.build/
+/dist/
+.swiftpm/

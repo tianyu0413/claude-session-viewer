@@ -1,52 +1,52 @@
 # 会话查看器
 
-本地只读的 Claude Code 会话查看器，界面风格参考 Claude 桌面端。不需要登录，不联网，不修改任何文件。
+在 Mac 上只读浏览 Claude Code 的本地历史记录。原生版使用 SwiftUI 与 AppKit，无需 Python、浏览器或本地服务器。这是独立的第三方项目。
+
+## 快速开始
+
+需要 macOS 14 或更高版本，以及支持 Swift 5.10 或更高版本的 Xcode 或 Command Line Tools。首次构建需要从 GitHub 获取 Swift Markdown 和 cmark。
+
+```sh
+git clone https://github.com/tianyu0413/session-viewer.git
+cd session-viewer
+scripts/build.sh
+open dist/SessionViewer.app
+```
 
 ## 使用
 
-双击 `打开会话查看器.command`，或者在终端运行：
+本机构建的应用采用临时签名，未做 Apple 公证。应用不会自动联网或修改会话文件。主动点击网页链接会调用默认浏览器，外部图片不会自动下载。
 
-```bash
-python3 viewer.py
+- 默认使用官方目录。若通过 Finder 启动，应用通常不会继承终端设置的 `CLAUDE_CONFIG_DIR`，可在侧栏菜单选择自定义目录。
+- 从项目的 `dist/` 运行时，“本地备份”可直接读取项目下的 `session/`。移至其他位置后可选择备份目录，选中包含 `projects/` 的根目录或 `projects/` 本身。目录和选中记录的路径保存在本机用户偏好中。
+- 每个数据源分别记住上次选中的会话和折叠的项目。最近 100 个会话的阅读位置和展开状态保存在本机偏好设置中，不保存消息正文。刷新时优先按原消息恢复，找不到原消息时按卷动距离恢复。
+- 同名项目会显示上级目录。若发现无法读取的文件或项目，鼠标悬停在侧栏底部的警告图标上可查看跳过数量和部分名称。单行 JSON 损坏时仍会继续读取其余行。
+- 用 ⌘⇧F 搜索标题、首条消息或工作目录。⌘F 查找已展开正文，⌘R 刷新，⌘= 和 ⌘- 调整字号，⌘0 重置，⌘, 打开设置。
+- 连续的工具调用和思考过程合并为摘要，点按摘要再点按具体项目可查看详情。代码在正文内折行，点按代码块左上角的语言名称可在独立窗口按原宽查看。点按文件链接只复制路径。
+- 只显示活跃分支。未记录消息 UUID 或不符合 Claude Code 格式的记录可能无法显示。语法高亮基于正则，超过 10 万 UTF-16 单元的代码不着色。
+- 使用顶部的左右箭头在已浏览的会话间切换。点按项目名折叠会话列表，悬停查看会话时间、轮数和首条消息。仅支持 Claude Code 记录，聊天和协作标签暂不可用。
+
+### 构建与验证
+
+各脚本从仓库根目录调用。
+
+```sh
+scripts/build.sh            # 构建 dist/SessionViewer.app
+scripts/check.sh            # 合成样本、分支、缓存、文件路径及语法规则检查
+scripts/build_dmg.sh        # 构建应用和本地 DMG
+scripts/install.sh          # 可选，将应用安装到 /Applications
 ```
 
-浏览器会自动打开 http://127.0.0.1:8765/ 。可选参数：`--port 9000` 换端口，`--no-browser` 不自动打开浏览器。
+`SessionCore` 负责文件、索引与会话解析，`SessionUI` 提供可嵌入的会话视图，`SessionViewerApp` 提供窗口、设置和快捷键。两个库可作为本地 Swift Package 产品使用。会话数据不会打包到应用中。
 
-第一次双击 `.command` 时，macOS 可能提示"无法验证开发者"，在 Finder 里右键 → 打开即可。
+## 旧版 Web 应用
 
-## 读取哪些内容
+旧版已停止维护。可在单独的目录中恢复源码，个人会话数据不包含在仓库中。
 
-首次打开默认选择「官方目录」。点击侧边栏顶部的按钮切换来源，浏览器会记住上次选择。点击刷新按钮重新扫描当前目录并更新已打开的会话。「···」为自定义目录预留，暂未开放。
+```sh
+git clone --branch web-final --single-branch https://github.com/tianyu0413/session-viewer.git session-viewer-web
+```
 
-| 来源 | 会话记录 | 桌面端索引 |
-| --- | --- | --- |
-| 官方目录 | `~/.claude/projects/` | `~/Library/Application Support/Claude/claude-code-sessions/` |
-| 本地备份 | `session/projects/` | `session/claude-code-sessions/` |
+## 许可证
 
-- 查看器只读取所选来源的记录。索引用于补充标题、归档状态和账号目录，缺少索引也能查看对话。
-- 设置了 `CLAUDE_CONFIG_DIR` 时，官方目录读取该路径下的 `projects/`，桌面端索引仍使用 macOS 默认路径。
-- 备份路径相对于 `viewer.py`。切换或刷新不会复制或同步文件。
-- 会话链接包含数据源，旧版未标注来源的链接默认打开本地备份。
-
-## 功能
-
-- 侧边栏按项目文件夹分组，按最后活动时间排序，支持搜索（按 `/` 聚焦）和显示已归档会话。
-- 显示用户消息、回复（Markdown、表格、代码块和复制按钮）、思考过程、工具调用的输入和结果、图片。
-- 语法高亮（`static/highlight.js`，自己写的，无依赖）：支持 Python、JavaScript/TypeScript、JSON、Bash、HTML/XML、CSS、YAML/TOML、SQL、diff，以及 C、Go、Rust、Java、Swift 等 C 风格语言。代码块没写语言时会按内容猜测；工具输入按 JSON 着色，Bash 命令单独按 bash 着色，Read 的结果按文件扩展名着色。
-- 回复里的文件链接（相对路径、绝对路径，可带 `:行号` 或 `#L行号`）显示成虚线下划线的文件路径：鼠标悬停显示按当时工作目录拼出的完整路径，点击复制绝对路径，不跳转。`javascript:`、`mailto:` 等带协议的链接按纯文字显示。
-- 只显示当前分支：回退（rewind）掉的消息不显示，并行工具调用会正确归组。
-- "显示系统上下文"开关：显示注入给模型的 system-reminder 和附件。
-- 深色、浅色主题，跟随系统，也可以手动切换。
-
-## 安全
-
-- 只监听 127.0.0.1，并检查 Host 头，外部网页无法读取。
-- 只处理 GET 请求，会话路径经过校验，不能读取 `projects` 以外的文件。
-- 所有内容先转义再渲染，CSP 禁止外部脚本和内联脚本，对话里的 HTML 不会被执行。
-- 只用 Python 标准库，没有任何第三方依赖。
-
-## 限制
-
-- 依赖 Claude Code 未公开的记录格式，格式变化后可能需要调整。
-- 子代理（subagent）的对话不显示。
-- 语法高亮基于正则，不做完整的语法分析：嵌套语法（比如 bash 里的 heredoc、HTML 里的 `<script>`）按外层语言着色；超过 10 万字符的代码不着色。
+本项目的原生版和历史 Web 版均采用 [MIT 许可证](LICENSE)。第三方依赖沿用各自的许可证。
