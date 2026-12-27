@@ -19,12 +19,9 @@ work=$(mktemp -d "$PWD/.build/privacy.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 if [[ $local_only == 0 ]]; then
     version=8.30.1
-    case "$(uname -m)" in
-        arm64) arch=arm64; digest=b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5 ;;
-        x86_64) arch=x64; digest=dfe101a4db2255fc85120ac7f3d25e4342c3c20cf749f2c20a18081af1952709 ;;
-        *) fail "Unsupported scanner architecture" ;;
-    esac
-    archive="gitleaks_${version}_darwin_${arch}.tar.gz"
+    [[ $(uname -m) == arm64 ]] || fail "Run privacy checks natively on Apple silicon (arm64)"
+    digest=b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5
+    archive="gitleaks_${version}_darwin_arm64.tar.gz"
     if [[ ! -f ".build/$archive" ]]; then
         curl --fail --silent --show-error --location --retry 2 \
             "https://github.com/gitleaks/gitleaks/releases/download/v$version/$archive" -o "$work/archive"

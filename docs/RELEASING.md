@@ -13,18 +13,18 @@
 
 ## 本地验证
 
-在 macOS 上，从项目根目录运行以下命令。无需 GitHub 账号，脚本不会提交、打标签或上传文件。
+在搭载 Apple 芯片的 Mac 上，使用原生 arm64 终端，从项目根目录运行以下命令。无需 GitHub 账号，脚本不会提交、打标签或上传文件。
 
 ```sh
 scripts/prepare_release.sh
 cd dist
-shasum -a 256 -c "SessionViewer-$(cat ../VERSION)-$(uname -m).dmg.sha256"
+shasum -a 256 -c "SessionViewer-$(cat ../VERSION)-arm64.dmg.sha256"
 ```
 
 脚本读取 [VERSION](../VERSION) 及[更新日志](../CHANGELOG.md) 中匹配的版本段落，检查历史和本地文件，执行原生测试，按锁定依赖构建应用并验证临时签名、版本号、磁盘映像和校验文件。发布说明预览位于 `.build/release-notes.md`，不含「未发布」部分。请从完整、干净的 Git 检出目录复验，不要发布 `.build/` 下的缓存、符号文件或可执行文件。
 
 - 仅打包可运行 `scripts/build_dmg.sh`。它使用独立目录，生成 DMG 后只读挂载，核对卷内文件、Applications 快捷方式、签名和应用内容，并用 Gitleaks 扫描卷内应用。需要直接运行时，另用 `scripts/build.sh`。后者只执行本地应用检查，保留其他版本的 DMG。
-- 两个分发文件是 `dist/SessionViewer-<版本>-<架构>.dmg` 及其同名 `.sha256`。仅生成当前架构，`arm64` 对应 Apple 芯片，`x86_64` 对应 Intel。
+- 仅分发 Apple 芯片版本，文件为 `dist/SessionViewer-<版本>-arm64.dmg` 及其同名 `.sha256`。当系统的 `diskutil` 缺少 `--volumeName` 参数时，脚本会自动使用 `hdiutil` 创建和挂载磁盘映像。
 - 下载时将两个文件放在同一目录，在该目录运行发布说明中的校验命令。校验值用于检查文件是否一致，不能替代开发者身份验证。应用目前使用临时签名，未经 Apple 公证，macOS 可能阻止打开。
 
 ## 未来在 GitHub 发布
@@ -45,7 +45,7 @@ Before the first push, run `scripts/privacy_check.sh` locally with full Git hist
 
 Run the commands at the top of this guide from the repository root to rehearse a release locally. No GitHub account is needed. The script checks the version and changelog, runs native tests, builds an ad hoc signed app, verifies the disk image and writes a SHA-256 sidecar. Review `.build/release-notes.md`. The preview excludes unreleased changes. Packaging uses a clean directory and leaves any existing `dist/SessionViewer.app` untouched.
 
-The DMG targets one architecture. Keep the disk image and its checksum together and run the command in the release notes before mounting it. A checksum does not establish publisher identity. The app is not notarized by Apple.
+Build the arm64-only DMG in a native terminal on Apple silicon. The script uses `hdiutil` when `diskutil` lacks `--volumeName`. Keep the disk image and its checksum together and run the command in the release notes before mounting it. A checksum does not establish publisher identity. The app is not notarized by Apple.
 
 Deleting a file leaves earlier commits reachable. If necessary, keep sensitive history private and rescan a separate, clean export. Never merge that history back into a public branch.
 

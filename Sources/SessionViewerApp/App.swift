@@ -1,6 +1,10 @@
 import SwiftUI
 import SessionUI
 
+#if !arch(arm64)
+#error("Session Viewer requires Apple silicon (arm64).")
+#endif
+
 @main struct SessionViewerApp: App {
     @State private var model = ViewerModel()
     @AppStorage("theme") private var theme = "auto"

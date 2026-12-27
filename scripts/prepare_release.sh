@@ -23,12 +23,12 @@ awk -v version="$version" '
 ' CHANGELOG.md > "$notes"
 grep -q '^[-*] ' "$notes" || { echo "Missing changelog entry for $tag" >&2; exit 1; }
 
-name="SessionViewer-$version-$(uname -m).dmg"
+name="SessionViewer-$version-arm64.dmg"
 cat >> "$notes" <<END
 
 ---
 
-macOS 14+ · $(uname -m) · 界面语言为简体中文 / Simplified Chinese UI
+macOS 14+ · Apple Silicon (arm64) · 界面语言为简体中文 / Simplified Chinese UI
 
 应用采用临时签名，未经 Apple 公证。请先校验下载的文件，再打开磁盘映像并将应用拖入 Applications。
 

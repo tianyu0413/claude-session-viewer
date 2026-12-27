@@ -9,9 +9,10 @@
 - 从空目录组装应用，关闭发布构建的调试信息，检查签名后的可执行文件是否包含本机路径。
 - DMG 文件名包含处理器架构，随附 SHA-256 校验文件。打包后只读挂载，核对签名、应用内容及安装快捷方式。
 - 增加 Git 历史、暂存区与工作区的隐私检查，覆盖已删除文件和改名记录。
-- 自动测试 Apple 芯片和 Intel 构建。创建 Release 草稿需手动触发，上传任务只使用测试通过的文件。
+- 仅支持 Apple 芯片（arm64），在 macOS 15 和 26 上自动测试。修复 macOS 15 创建 DMG 时不支持卷名参数的问题。
+- 创建 Release 草稿需手动触发，上传任务只使用测试通过的文件。
 
-Release builds omit local debug paths. Packaging checks the signed app inside the final disk image and generates a SHA-256 checksum. The new privacy checks also cover deleted Git history entries and staged changes.
+Session Viewer now targets Apple silicon only. Disk image creation works with the tools on macOS 15. Release builds omit local debug paths. Packaging checks the signed app inside the final disk image and generates a SHA-256 checksum. The new privacy checks also cover deleted Git history entries and staged changes.
 
 ## 1.0.0 · 2026-12-27
 

@@ -2,7 +2,7 @@
   <img src="docs/images/icon.png" width="96" alt="">
 </p>
 <h1 align="center">Session Viewer</h1>
-<p align="center">macOS 14+ · SwiftUI + AppKit · MIT</p>
+<p align="center">Apple Silicon · macOS 14+ · SwiftUI + AppKit · MIT</p>
 
 **简体中文** · [English](README.en.md)
 
@@ -17,7 +17,9 @@
 
 ## 快速开始
 
-需要 macOS 14 或更高版本，以及包含 Swift 5.10 或更高版本的 Xcode 或 Command Line Tools。首次构建需要联网下载 Swift Markdown 和 cmark。取得源码后，在项目根目录运行以下命令。
+仅支持搭载 **Apple 芯片（M1 及后续型号）** 且运行 macOS 14 或更高版本的 Mac。
+
+从源码构建需要带有 Swift 5.10 或更高版本的 Xcode 或 Command Line Tools。请使用原生 arm64 终端，关闭 Rosetta 转译。首次构建会联网下载 Swift Markdown 和 cmark。在项目根目录运行以下命令。
 
 ```sh
 scripts/build.sh
@@ -81,7 +83,7 @@ echo "$demo"
 
 `SessionCore` 负责扫描、索引和解析，`SessionUI` 提供可嵌入的阅读视图，`SessionViewerApp` 管理窗口、设置和快捷键。前两个模块可作为 Swift Package 库单独使用，见[集成示例](docs/DEVELOPMENT.md)。
 
-运行 `scripts/check.sh` 验证合成样本，运行 `scripts/build_dmg.sh` 生成当前架构的 DMG 和 SHA-256 校验文件。首次打包会下载并校验 Gitleaks。发布前运行 `scripts/prepare_release.sh`，详见[打包与发布](docs/RELEASING.md)。
+运行 `scripts/check.sh` 验证合成样本，运行 `scripts/build_dmg.sh` 生成 arm64 版 DMG 和 SHA-256 校验文件。首次打包会下载并校验 Gitleaks。发布前运行 `scripts/prepare_release.sh`，详见[打包与发布](docs/RELEASING.md)。
 
 旧版 Web 已停止维护，可在包含完整历史的本地仓库中通过 `web-final` 标签查看。
 

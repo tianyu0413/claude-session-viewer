@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-15, macos-15-intel, macos-26]
+        runner: [macos-15, macos-26]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
@@ -27,6 +27,7 @@ jobs:
           persist-credentials: false
       - name: Check scripts and toolchain
         run: |
+          [[ $(uname -m) == arm64 ]]
           swift --version
           for script in scripts/*.sh; do bash -n "$script"; done
           plutil -lint Resources/Info.plist

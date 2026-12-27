@@ -14,29 +14,25 @@ trap 'rm -rf "$work"' EXIT
 stage="$work/image"
 scripts/build.sh "$stage"
 app="$stage/SessionViewer.app"
-binary="$app/Contents/MacOS/SessionViewer"
-arch=$(lipo -archs "$binary")
-[[ $arch == arm64 || $arch == x86_64 ]] || { echo "Unexpected architecture: $arch" >&2; exit 1; }
 [[ $(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist") == "$version" ]]
 ln -s /Applications "$stage/Applications"
-name="SessionViewer-$version-$arch.dmg"
-if diskutil image create from --help >/dev/null 2>&1; then
+name="SessionViewer-$version-arm64.dmg"
+# macOS 15 has the diskutil subcommand but lacks the volume naming option.
+if diskutil image create from --help 2>&1 | grep -F -- '--volumeName' >/dev/null; then
     diskutil image create from --format UDZO --volumeName "会话查看器" "$stage" "$work/$name"
+    attach=(diskutil image attach --readOnly --nobrowse --mountPoint)
+    detach=(diskutil eject)
 else
     hdiutil create -format UDZO -volname "会话查看器" -srcfolder "$stage" "$work/$name"
+    attach=(hdiutil attach -readonly -nobrowse -noautoopen -mountpoint)
+    detach=(hdiutil detach)
 fi
 hdiutil verify "$work/$name"
 # Check the actual download, including hidden entries. Never recursively delete a mount.
 (
     mount=$(mktemp -d "${TMPDIR:-/tmp}/session-viewer.XXXXXXXX")
     trap 'rmdir "$mount" 2>/dev/null || true' EXIT
-    if diskutil image attach --help >/dev/null 2>&1; then
-        diskutil image attach --readOnly --nobrowse --mountPoint "$mount" "$work/$name" >/dev/null
-        detach=(diskutil eject)
-    else
-        hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mount" "$work/$name" >/dev/null
-        detach=(hdiutil detach)
-    fi
+    "${attach[@]}" "$mount" "$work/$name" >/dev/null
     trap '"${detach[@]}" "$mount" >/dev/null || exit 1; rmdir "$mount" 2>/dev/null || true' EXIT
     [[ $(readlink "$mount/Applications") == /Applications ]]
     [[ -z $(find "$mount" -mindepth 1 -maxdepth 1 ! -name Applications ! -name SessionViewer.app -print -quit) ]]

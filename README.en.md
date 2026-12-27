@@ -2,7 +2,7 @@
   <img src="docs/images/icon.png" width="96" alt="">
 </p>
 <h1 align="center">Session Viewer</h1>
-<p align="center">macOS 14+ · SwiftUI + AppKit · MIT</p>
+<p align="center">Apple Silicon · macOS 14+ · SwiftUI + AppKit · MIT</p>
 
 [简体中文](README.md) · **English**
 
@@ -17,7 +17,9 @@ Read Claude Code conversations offline on your Mac. Find a past decision by proj
 
 ## Quick start
 
-Use macOS 14 or later and Xcode or Command Line Tools with Swift 5.10 or later. The first build downloads Swift Markdown and cmark. From the root of your source checkout, run these commands.
+Session Viewer requires a Mac with **Apple silicon (M1 or later)** running macOS 14 or later.
+
+To build from source, use Xcode or Command Line Tools with Swift 5.10 or later. Run Terminal natively in arm64 mode with Rosetta disabled. The first build downloads Swift Markdown and cmark. From the root of your source checkout, run these commands.
 
 ```sh
 scripts/build.sh
@@ -81,7 +83,7 @@ When available, the viewer also reads titles, archive flags and partial account 
 
 `SessionCore` scans, indexes and parses records. `SessionUI` provides an embeddable reader. Both are Swift Package libraries. `SessionViewerApp` manages windows, settings and shortcuts. See the [integration examples](docs/DEVELOPMENT.md).
 
-Run `scripts/check.sh` for checks with synthetic data or `scripts/build_dmg.sh` to create a disk image for the build machine’s architecture and a SHA-256 checksum. The first packaging run downloads and verifies Gitleaks. Run `scripts/prepare_release.sh` before release. See the [release guide](docs/RELEASING.md).
+Run `scripts/check.sh` for checks with synthetic data or `scripts/build_dmg.sh` to create an arm64 disk image and a SHA-256 checksum. The first packaging run downloads and verifies Gitleaks. Run `scripts/prepare_release.sh` before release. See the [release guide](docs/RELEASING.md).
 
 The retired web viewer remains available under the `web-final` tag in a checkout with the full history.
 

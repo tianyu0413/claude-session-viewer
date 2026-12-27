@@ -6,6 +6,8 @@ version=$(cat VERSION)
 [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid VERSION" >&2; exit 1; }
 # Leave debug builds alone. Release binaries must not carry the linker's local paths.
 scripts/swiftpm.sh build --disable-automatic-resolution -c release -debug-info-format none --product SessionViewer
+arch=$(lipo -archs .build/release/SessionViewer)
+[[ $arch == arm64 ]] || { echo "Expected an arm64 executable, got $arch" >&2; exit 1; }
 
 out=${1:-dist}
 mkdir -p "$out"
