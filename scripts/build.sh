@@ -1,18 +1,39 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-scripts/swiftpm.sh build -c release --product SessionViewer
-mkdir -p .build/AppIcon.iconset dist
-if [[ ! -e Resources/AppIcon.icns || scripts/icon.swift -nt Resources/AppIcon.icns ]]; then
-    swift scripts/icon.swift
-    iconutil -c icns .build/AppIcon.iconset -o Resources/AppIcon.icns
-fi
-app="dist/SessionViewer.app"
+
+version=$(cat VERSION)
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid VERSION" >&2; exit 1; }
+# Leave debug builds alone. Release binaries must not carry the linker's local paths.
+scripts/swiftpm.sh build --disable-automatic-resolution -c release -debug-info-format none --product SessionViewer
+
+out=${1:-dist}
+mkdir -p "$out"
+work=$(mktemp -d "$out/.app-stage.XXXXXXXX")
+trap 'rm -rf "$work"' EXIT
+app="$work/SessionViewer.app"
 mkdir -p "$app/Contents/"{MacOS,Resources}
-cp .build/release/SessionViewer "$app/Contents/MacOS/"
-cp Resources/Info.plist "$app/Contents/"
-plutil -replace CFBundleShortVersionString -string "$(cat VERSION)" "$app/Contents/Info.plist"
-cp -f LICENSE Resources/AppIcon.icns .build/checkouts/swift-markdown/{LICENSE,NOTICE}.txt .build/checkouts/swift-cmark/COPYING "$app/Contents/Resources/"
+cp -X .build/release/SessionViewer "$app/Contents/MacOS/"
+strip -S "$app/Contents/MacOS/SessionViewer"
+cp -X Resources/Info.plist "$app/Contents/"
+plutil -replace CFBundleShortVersionString -string "$version" "$app/Contents/Info.plist"
+cp -X LICENSE Resources/AppIcon.icns .build/checkouts/swift-markdown/{LICENSE,NOTICE}.txt \
+    .build/checkouts/swift-cmark/COPYING "$app/Contents/Resources/"
 chmod u+w "$app/Contents/Resources/"*
 codesign --force --sign - "$app"
-codesign --verify --strict "$app"
+codesign --verify --deep --strict "$app"
+scripts/privacy_check.sh --local-app "$app"
+
+# Replace a previously built app as a unit. Never inherit stale resources or links.
+target="$out/SessionViewer.app"
+if [[ -e "$target" || -L "$target" ]]; then
+    if [[ -L "$target" || "$(plutil -extract CFBundleIdentifier raw "$target/Contents/Info.plist")" != local.sessionviewer ]]; then
+        echo "Refusing to replace an unrelated app or symlink" >&2
+        exit 1
+    fi
+    mv "$target" "$work/previous.app"
+fi
+if ! mv "$app" "$target"; then
+    [[ ! -d "$work/previous.app" ]] || mv "$work/previous.app" "$target"
+    exit 1
+fi

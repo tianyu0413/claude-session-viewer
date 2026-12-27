@@ -1,0 +1,93 @@
+name: Draft macOS release
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: draft-macos-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.prepare.outputs.tag }}
+      tag_oid: ${{ steps.prepare.outputs.tag_oid }}
+      digest: ${{ steps.prepare.outputs.digest }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify annotated tag, test and build once
+        id: prepare
+        run: |
+          set -euo pipefail
+          version=$(cat VERSION)
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && $(uname -m) == arm64 ]]
+          tag="v$version"
+          [[ $(git cat-file -t "refs/tags/$tag") == tag ]]
+          [[ $(git rev-parse --verify "refs/tags/$tag^{commit}") == "$GITHUB_SHA" ]]
+          echo "tag_oid=$(git rev-parse "refs/tags/$tag")" >> "$GITHUB_OUTPUT"
+          scripts/prepare_release.sh
+          scripts/test_privacy.sh
+          git diff --exit-code --quiet
+          name="SessionViewer-$version-arm64.dmg"
+          mkdir release
+          cp "dist/$name" "dist/$name.sha256" .build/release-notes.md release/
+          cd release
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          shasum -a 256 "$name" "$name.sha256" release-notes.md | shasum -a 256 | awk '{print "digest="$1}' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        id: upload
+        with:
+          name: macos-release-${{ github.run_attempt }}
+          path: release/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.build.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          merge-multiple: true
+          path: release
+      - name: Verify the exact files from the read-only build
+        working-directory: release
+        env:
+          EXPECTED: ${{ needs.build.outputs.digest }}
+        run: |
+          set -euo pipefail
+          [[ $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          name="SessionViewer-${TAG#v}-arm64.dmg"
+          actual=$(sha256sum "$name" "$name.sha256" release-notes.md | sha256sum | cut -d' ' -f1)
+          [[ "$actual" == "$EXPECTED" ]]
+          sha256sum "$name" | cmp - "$name.sha256"
+      - name: Recheck tag and create an unpublished draft
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG_OID: ${{ needs.build.outputs.tag_oid }}
+        run: |
+          [[ $TAG_OID =~ ^[0-9a-f]{40}$ ]]
+          [[ $(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha) == "$TAG_OID" ]]
+          name="SessionViewer-${TAG#v}-arm64.dmg"
+          gh release create "$TAG" --verify-tag --draft \
+            --title "Session Viewer $TAG" --notes-file release-notes.md \
+            "$name" "$name.sha256"
