@@ -1,34 +1,36 @@
 <p align="center">
   <img src="docs/images/icon.png" width="96" alt="">
 </p>
-<h1 align="center">Session Viewer</h1>
+<h1 align="center">Claude Session Viewer</h1>
 <p align="center">Apple Silicon · macOS 14+ · SwiftUI + AppKit · MIT</p>
 
 [简体中文](README.md) · **English**
 
 Read Claude Code conversations offline on your Mac. Find a past decision by project, review Markdown tables and code, then pick up where you left off.
 
+This independent project is unaffiliated with and not endorsed by Anthropic.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark.png">
-  <img src="docs/images/light.png" alt="Session Viewer showing a project sidebar, a table of photo grouping rules and a Swift code sample">
+  <img src="docs/images/light.png" alt="Claude Session Viewer showing a project sidebar, a table of photo grouping rules and a Swift code sample">
 </picture>
 
 [Light appearance](docs/images/light.png) · [Dark appearance](docs/images/dark.png) · All projects and conversations shown are fictional.
 
 ## Quick start
 
-Session Viewer requires a Mac with **Apple silicon (M1 or later)** running macOS 14 or later.
+Claude Session Viewer requires a Mac with **Apple silicon (M1 or later)** running macOS 14 or later.
 
 To build from source, use Xcode or Command Line Tools with Swift 5.10 or later. Run Terminal natively in arm64 mode with Rosetta disabled. The first build downloads Swift Markdown and cmark. From the root of your source checkout, run these commands.
 
 ```sh
 scripts/build.sh
-open dist/SessionViewer.app
+open "dist/Claude Session Viewer.app"
 ```
 
 The app is ad hoc signed and has not been notarized by Apple. Optionally, run `scripts/install.sh` to rebuild and install it in `/Applications`.
 
-Expand a project in the sidebar and select a conversation. **The interface is in Simplified Chinese.** This independent viewer reads existing Claude Code records without launching Claude or signing in. It cannot send messages or resume tasks.
+Expand a project in the sidebar and select a conversation. **The interface is in Simplified Chinese.** The viewer reads existing Claude Code records without launching Claude or signing in. It cannot send messages or resume tasks.
 
 ## Choose a data source
 
@@ -60,6 +62,7 @@ echo "$demo"
 
 ## Reading and search
 
+- Open the menu beside the app name in the sidebar to refresh sessions, show archived sessions, or expand or collapse all projects.
 - Expand a tool summary to inspect individual calls. Click the language label on a code block to open an unwrapped view in a separate window.
 - Each source remembers its selected conversation and collapsed projects. The last 100 conversations retain their reading positions and expanded sections.
 - Only the active branch is shown. Messages without UUIDs or with incompatible formats may be missing.
@@ -75,7 +78,7 @@ echo "$demo"
 
 ## Privacy
 
-Session Viewer reads files without modifying them. It does not upload conversations or fetch remote images automatically. Web links open in your default browser. File links copy paths to the clipboard. Local preferences store directory and session paths and reading state, excluding message bodies and tool output. Check the sidebar, paths and code before sharing screenshots.
+Claude Session Viewer reads files without modifying them. It does not upload conversations or fetch remote images automatically. Web links open in your default browser. File links copy paths to the clipboard. Local preferences store directory and session paths and reading state, excluding message bodies and tool output. Check the sidebar, paths and code before sharing screenshots.
 
 When available, the viewer also reads titles, archive flags and partial account identifiers from the Claude desktop index. The default source uses `~/Library/Application Support/Claude/claude-code-sessions/`. Other sources look for `claude-code-sessions/` next to `projects/`. Close the session information panel before sharing screenshots.
 

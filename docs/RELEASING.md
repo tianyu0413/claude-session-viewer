@@ -17,13 +17,13 @@
 ```sh
 scripts/prepare_release.sh
 cd dist
-shasum -a 256 -c "SessionViewer-$(cat ../VERSION)-arm64.dmg.sha256"
+shasum -a 256 -c "ClaudeSessionViewer-$(cat ../VERSION)-arm64.dmg.sha256"
 ```
 
 脚本读取 [VERSION](../VERSION) 及[更新日志](../CHANGELOG.md) 中匹配的版本段落，执行原生测试，按锁定依赖构建应用并验证临时签名、版本号、磁盘映像和校验文件。发布说明预览位于 `.build/release-notes.md`，不含「未发布」部分。请从完整、干净的 Git 检出目录复验，不要发布 `.build/` 下的缓存、符号文件或可执行文件。
 
 - 仅打包可运行 `scripts/build_dmg.sh`。它使用独立目录，生成 DMG 后只读挂载，核对卷内文件、Applications 快捷方式、签名和应用内容。需要单独构建应用时，运行 `scripts/build.sh`，已有的 DMG 会保留。
-- 仅分发 Apple 芯片版本，文件为 `dist/SessionViewer-<版本>-arm64.dmg` 及其同名 `.sha256`。当系统的 `diskutil` 缺少 `--volumeName` 参数时，脚本会自动使用 `hdiutil` 创建和挂载磁盘映像。
+- 仅分发 Apple 芯片版本，文件为 `dist/ClaudeSessionViewer-<版本>-arm64.dmg` 及其同名 `.sha256`。当系统的 `diskutil` 缺少 `--volumeName` 参数时，脚本会自动使用 `hdiutil` 创建和挂载磁盘映像。
 - 下载时将两个文件放在同一目录，在该目录运行发布说明中的校验命令。校验值用于检查文件是否一致，不能替代开发者身份验证。应用目前使用临时签名，未经 Apple 公证，macOS 可能阻止打开。
 
 ## 在 GitHub 发布
@@ -35,7 +35,7 @@ shasum -a 256 -c "SessionViewer-$(cat ../VERSION)-arm64.dmg.sha256"
 3. 确认分发前的隐私检查通过。在同一提交创建带注释的 `vX.Y.Z` 标签，仅推送该标签。不要移动历史标签。
 4. 在 GitHub Releases 中选择该标签，填入 `.build/release-notes.md` 的内容，手动上传本次核验过的 DMG 和同名 `.sha256` 文件。保存为草稿，下载附件并复核校验值与本地文件一致，再选择 **Publish release**。
 
-当前没有自动更新。升级前退出应用，保留会话目录，用校验通过的新版本替换应用。若发现异常，暂停分发并告知用户，可重新安装已核验的上一版本。修复后使用新版本号，保留历史标签及校验记录。
+当前没有自动更新。升级前退出应用，保留会话目录。若从 DMG 手动升级旧版 `SessionViewer.app`，先将旧应用改名为 `Claude Session Viewer.app`，再用校验通过的新版替换。应用标识保持不变，原有设置和阅读进度会沿用。若发现异常，暂停分发并告知用户，可重新安装已核验的上一版本。修复后使用新版本号，保留历史标签及校验记录。
 
 ## English
 
@@ -45,7 +45,7 @@ Review privacy locally before pushing and again before distribution. Builds, pac
 - Before uploading, verify the checksum and mount the DMG read-only. Inspect the executable, resources and release notes for private data and local paths. Attach only the DMG and its checksum.
 - If you find a credential, stop and revoke or rotate it first. Deleting a file leaves earlier commits reachable. Recheck the cleaned history and avoid pushing affected branches or tags. Keep matches private.
 
-Run the commands at the top of this guide from the repository root to rehearse a release locally. No GitHub account is needed. The script checks the version and changelog, runs native tests, builds an ad hoc signed app, verifies the disk image and writes a SHA-256 sidecar. Review `.build/release-notes.md`. The preview excludes unreleased changes. Packaging uses a clean directory and leaves any existing `dist/SessionViewer.app` untouched.
+Run the commands at the top of this guide from the repository root to rehearse a release locally. No GitHub account is needed. The script checks the version and changelog, runs native tests, builds an ad hoc signed app, verifies the disk image and writes a SHA-256 sidecar. Review `.build/release-notes.md`. The preview excludes unreleased changes. Packaging uses a clean directory and leaves any existing `dist/Claude Session Viewer.app` untouched.
 
 Build the arm64-only DMG in a native terminal on Apple silicon. The script uses `hdiutil` when `diskutil` lacks `--volumeName`. Keep the disk image and its checksum together and run the command in the release notes before mounting it. A checksum does not establish publisher identity. The app is not notarized by Apple.
 
@@ -55,4 +55,4 @@ Set `VERSION` to an unused `X.Y.Z` version. The build writes it to the app’s `
 
 In GitHub Releases, select that tag, paste the contents of `.build/release-notes.md`, attach the verified local DMG and its checksum, then save the draft. Download the attachments and compare the checksum with your local copy before choosing **Publish release**.
 
-Updates are manual. Quit the app before replacing it. For rollback, suspend distribution and reinstall a verified earlier build, keeping the conversation folders intact. Use a new version for fixes.
+Updates are manual. Quit the app first. When upgrading the original `SessionViewer.app` from a disk image, rename it to `Claude Session Viewer.app` before replacing it. The bundle identifier, preferences and reading positions carry over. For rollback, suspend distribution and reinstall a verified earlier build, keeping the conversation folders intact. Use a new version for fixes.

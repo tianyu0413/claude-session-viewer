@@ -52,7 +52,6 @@ struct Theme {
     var hoverFill: Color {
         appearance == .dark ? Color(nsColor:.rgb(0x2f2e2b)) : .primary.opacity(0.055)
     }
-    var modeFill: Color { appearance == .dark ? activeFill : .primary.opacity(0.11) }
     static let searchFill = Color.primary.opacity(0.07)
     static let projectDot = LinearGradient(colors:[Color(red:0.71,green:0.49,blue:0.46),
         Color(red:0.37,green:0.25,blue:0.27)],startPoint:.topTrailing,endPoint:.bottomLeading)

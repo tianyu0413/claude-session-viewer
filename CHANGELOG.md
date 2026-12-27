@@ -2,8 +2,12 @@
 
 ## 未发布 · Unreleased
 
+- 应用更名为 Claude Session Viewer，换用暖白底橙色书签图标，沿用原有偏好设置和阅读进度。
+- 侧边栏顶部显示应用名称和项目菜单，移除未启用的模式切换和重复的搜索按钮。搜索框和 ⌘⇧F 快捷键保留。
 - 按数据源保存选中的会话，仍可恢复旧版记录的上次选择。
 - 应用版本号统一从 `VERSION` 读取，构建时自动写入应用的 `Info.plist`。
+
+The app is now called Claude Session Viewer and has a new orange bookmark icon. Existing preferences and reading positions carry over. The sidebar header replaces the inactive mode selector and duplicate search button with the app name and project menu. The search field and ⌘⇧F shortcut remain available.
 
 Session selections are saved per source, with support for restoring the previous global selection. The build reads the app version from `VERSION` and writes it to the bundled `Info.plist`.
 

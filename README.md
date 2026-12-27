@@ -1,16 +1,18 @@
 <p align="center">
   <img src="docs/images/icon.png" width="96" alt="">
 </p>
-<h1 align="center">Session Viewer</h1>
+<h1 align="center">Claude Session Viewer</h1>
 <p align="center">Apple Silicon · macOS 14+ · SwiftUI + AppKit · MIT</p>
 
 **简体中文** · [English](README.en.md)
 
 在 Mac 上离线回看 Claude Code 的历史会话。按项目找回之前讨论过的方案，直接阅读 Markdown、表格和代码，下次打开时接着上次的位置读。
 
+本项目由第三方独立开发，与 Anthropic 无隶属关系，也未获其背书。
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark.png">
-  <img src="docs/images/light.png" alt="会话查看器按项目列出历史记录，右侧显示照片时间线的分组表格和 Swift 代码">
+  <img src="docs/images/light.png" alt="Claude Session Viewer 按项目列出历史会话，右侧显示照片时间线的分组表格和 Swift 代码">
 </picture>
 
 [浅色截图](docs/images/light.png) · [深色截图](docs/images/dark.png) · 截图中的项目和会话均为虚构示例。
@@ -23,12 +25,12 @@
 
 ```sh
 scripts/build.sh
-open dist/SessionViewer.app
+open "dist/Claude Session Viewer.app"
 ```
 
 应用采用本地临时签名，未经 Apple 公证。可选运行 `scripts/install.sh` 重新构建并安装到 `/Applications`。
 
-首次打开时，从侧边栏展开项目并选择会话。只需阅读已有记录，无需启动 Claude 或登录账号。此独立第三方工具仅支持 Claude Code，不支持发消息或继续执行任务。
+首次打开时，在侧边栏展开项目并选择会话。应用只读本地的 Claude Code 记录，无需启动 Claude 或登录账号，不支持发消息或继续执行任务。
 
 ## 选择记录来源
 
@@ -60,6 +62,7 @@ echo "$demo"
 
 ## 阅读与搜索
 
+- 点按侧边栏顶部应用名右侧的菜单，可刷新会话、显示已归档会话，或一次展开、折叠所有项目。
 - 点按工具调用摘要可逐层展开详情。点代码块左上角的语言名，在单独窗口查看不折行的代码。
 - 每个数据源分别记住选中的会话和折叠的项目。最近 100 个会话会保留阅读位置和展开状态。
 - 只显示会话的活跃分支。缺少消息 UUID 或格式不兼容的记录可能无法完整显示。

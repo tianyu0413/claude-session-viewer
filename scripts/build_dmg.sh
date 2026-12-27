@@ -9,17 +9,18 @@ work=$(mktemp -d "$PWD/.build/dmg-stage.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 stage="$work/image"
 scripts/build.sh "$stage"
-app="$stage/SessionViewer.app"
+appName=$(plutil -extract CFBundleDisplayName raw Resources/Info.plist)
+app="$stage/$appName.app"
 [[ $(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist") == "$version" ]]
 ln -s /Applications "$stage/Applications"
-name="SessionViewer-$version-arm64.dmg"
+name="${appName// /}-$version-arm64.dmg"
 # macOS 15 has the diskutil subcommand but lacks the volume naming option.
 if diskutil image create from --help 2>&1 | grep -F -- '--volumeName' >/dev/null; then
-    diskutil image create from --format UDZO --volumeName "会话查看器" "$stage" "$work/$name"
+    diskutil image create from --format UDZO --volumeName "$appName" "$stage" "$work/$name"
     attach=(diskutil image attach --readOnly --nobrowse --mountPoint)
     detach=(diskutil eject)
 else
-    hdiutil create -format UDZO -volname "会话查看器" -srcfolder "$stage" "$work/$name"
+    hdiutil create -format UDZO -volname "$appName" -srcfolder "$stage" "$work/$name"
     attach=(hdiutil attach -readonly -nobrowse -noautoopen -mountpoint)
     detach=(hdiutil detach)
 fi
@@ -31,8 +32,8 @@ hdiutil verify "$work/$name"
     "${attach[@]}" "$mount" "$work/$name" >/dev/null
     trap '"${detach[@]}" "$mount" >/dev/null || exit 1; rmdir "$mount" 2>/dev/null || true' EXIT
     [[ $(readlink "$mount/Applications") == /Applications ]]
-    [[ -z $(find "$mount" -mindepth 1 -maxdepth 1 ! -name Applications ! -name SessionViewer.app -print -quit) ]]
-    mounted="$mount/SessionViewer.app"
+    [[ -z $(find "$mount" -mindepth 1 -maxdepth 1 ! -name Applications ! -name "$appName.app" -print -quit) ]]
+    mounted="$mount/$appName.app"
     [[ -d "$mounted" && ! -L "$mounted" ]]
     link=$(find "$mounted" -type l -print -quit)
     [[ -z "$link" ]] || { echo "Unexpected link inside the mounted app" >&2; exit 1; }

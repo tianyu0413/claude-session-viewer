@@ -133,6 +133,8 @@ import SessionCore
 }
 
 public struct Viewer: View {
+    package static let appName = Bundle.main.object(forInfoDictionaryKey:"CFBundleDisplayName") as? String
+        ?? "Claude Session Viewer"
     private let model: ViewerModel
     @AppStorage("source") private var source = "official"
     @AppStorage("custom") private var custom = ""
@@ -213,18 +215,6 @@ public struct Viewer: View {
     @Environment(\.colorScheme) private var appearance
     private var theme: Theme { Theme(appearance:appearance) }
 
-    private func mode(_ title:String, _ icon:String, active:Bool = false) -> some View {
-        HStack(spacing:5) {
-            Image(systemName:icon)
-            Text(title)
-        }
-        .font(.system(size:12.5,weight:.medium))
-        .frame(maxWidth:.infinity,minHeight:29)
-        .background(active ? theme.modeFill : .clear,in:RoundedRectangle(cornerRadius:8))
-        .foregroundStyle(active ? Color.primary : Color.secondary)
-        .help(active ? "Claude Code 会话" : "暂不支持读取" + title + "记录")
-    }
-
     private var searchField: some View {
         HStack(spacing:10) {
             Image(systemName:"magnifyingglass")
@@ -243,6 +233,7 @@ public struct Viewer: View {
         .background(searching ? Theme.searchFill : .clear,in:RoundedRectangle(cornerRadius:7))
         .contentShape(Rectangle())
         .onTapGesture { if !searching { search() } }
+        .help("搜索会话  ⇧⌘F")
     }
 
     private func row(_ session:Session) -> some View {
@@ -310,22 +301,23 @@ public struct Viewer: View {
     private var sidebar: some View {
         VStack(alignment:.leading,spacing:0) {
             Color.clear.frame(height:40)
-            HStack {
+            HStack(spacing:5) {
+                Image(nsImage:NSApplication.shared.applicationIconImage)
+                    .resizable().interpolation(.high).frame(width:26,height:26)
+                    .accessibilityHidden(true)
+                Text(Self.appName)
+                    .font(.system(size:13,weight:.semibold))
+                    .lineLimit(1).allowsTightening(true).minimumScaleFactor(0.8)
+                    .frame(maxWidth:.infinity,alignment:.leading)
                 Menu {
                     Button("刷新会话") { model.refresh() }
                     Toggle("显示已归档会话",isOn:$archived)
                     Button("展开全部项目") { model.collapsed.removeAll() }
                     Button("折叠全部项目") { model.collapsed = Set(filtered.map(\.projectID)) }
-                } label: { Image(systemName:"line.3.horizontal") }
+                } label: { Image(systemName:"line.3.horizontal").frame(width:20,height:24) }
                     .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
-                Spacer()
-                Button { search() } label: { Image(systemName:"magnifyingglass") }.help("搜索会话  ⇧⌘F")
-            }.font(.system(size:15)).padding(.horizontal,20).frame(height:40)
-            HStack(spacing:2) {
-                mode("聊天","bubble.left")
-                mode("协作","person.2")
-                mode("代码","chevron.left.forwardslash.chevron.right",active:true)
-            }.padding(.horizontal,10).padding(.vertical,8)
+                    .accessibilityLabel("项目菜单").help("项目菜单")
+            }.padding(.horizontal,14).frame(height:44).padding(.bottom,6)
             searchField.padding(.horizontal,10)
             sources.padding(.leading,20).frame(height:32)
             Text("项目").font(.system(size:12)).foregroundStyle(.secondary)
@@ -399,7 +391,7 @@ public struct Viewer: View {
             HStack(spacing:8) {
                 Circle().fill(Theme.projectDot)
                     .frame(width:14,height:14)
-                Text(model.current?.title ?? "会话查看器").lineLimit(1).fontWeight(.medium)
+                Text(model.current?.title ?? Self.appName).lineLimit(1).fontWeight(.medium)
                 Button { info.toggle() } label: { Image(systemName:"ellipsis").frame(height:26) }
                     .disabled(model.current == nil).help("会话信息").popover(isPresented:$info) { sessionInfo }
             }.padding(.leading,5)
@@ -443,7 +435,7 @@ public struct Viewer: View {
             }.background(Color(nsColor:.paper))
         }
         .ignoresSafeArea(.container,edges:.top)
-        .navigationTitle(model.current?.title ?? "会话查看器")
+        .navigationTitle(model.current?.title ?? Self.appName)
         .onAppear { scan() }
         .onChange(of:[source,custom,backup]) { scan() }
         .onChange(of:model.focusSearch) { search() }

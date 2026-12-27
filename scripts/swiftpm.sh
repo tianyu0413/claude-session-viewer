@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ $(uname -m) != arm64 ]]; then
-    echo "Session Viewer requires Apple silicon. Run Terminal natively without Rosetta." >&2
+    echo "Claude Session Viewer requires Apple silicon. Run Terminal natively without Rosetta." >&2
     exit 1
 fi
 action=$1

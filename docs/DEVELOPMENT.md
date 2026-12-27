@@ -41,8 +41,18 @@ struct HistoryPane: View {
 
 The reader stores sources, paths and reading state in the host’s standard preferences. Check the linked files for key collisions. Use `SessionCore` with your own views if the host must control the source directory.
 
+## 应用图标 · App icon
+
+图标源文件为带透明边距的 [1024 × 1024 PNG](../Resources/AppIcon.png)。构建时，`scripts/build.sh` 用 macOS 自带的 `sips` 和 `iconutil` 生成 16 至 1024 像素的 `AppIcon.icns`。更换源图后，在仓库根目录运行以下命令，同步更新 README 缩略图。
+
+The build generates the app icon from the 1024 × 1024 PNG above. Keep the transparent margins. After replacing the artwork, refresh the README thumbnail from the repository root.
+
+```sh
+sips -Z 256 Resources/AppIcon.png --out docs/images/icon.png
+```
+
 ## 随包声明 · Notices
 
-应用资源包含本项目的 [MIT 许可证](../LICENSE)、Swift Markdown 的 `LICENSE.txt` 和 `NOTICE.txt`，以及 swift-cmark 的 `COPYING`。构建使用 [Package.resolved](../Package.resolved) 中的版本。图标由 [icon.swift](../scripts/icon.swift) 绘制，常规构建直接复制已提交的图标。
+应用资源包含本项目的 [MIT 许可证](../LICENSE)、Swift Markdown 的 `LICENSE.txt` 和 `NOTICE.txt`，以及 swift-cmark 的 `COPYING`。构建使用 [Package.resolved](../Package.resolved) 中的版本。
 
 The app includes the project license and the upstream notices listed above in `Contents/Resources/`. Review the notices again when updating dependencies or distributing an embedded reader.

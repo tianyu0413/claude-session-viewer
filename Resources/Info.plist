@@ -3,8 +3,8 @@
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>SessionViewer</string>
 <key>CFBundleIdentifier</key><string>local.sessionviewer</string>
-<key>CFBundleName</key><string>会话查看器</string>
-<key>CFBundleDisplayName</key><string>会话查看器</string>
+<key>CFBundleName</key><string>Claude Session Viewer</string>
+<key>CFBundleDisplayName</key><string>Claude Session Viewer</string>
 <key>CFBundleIconFile</key><string>AppIcon.icns</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleVersion</key><string>2</string>

@@ -21,7 +21,8 @@ awk -v version="$version" '
 ' CHANGELOG.md > "$notes"
 grep -q '^[-*] ' "$notes" || { echo "Missing changelog entry for $tag" >&2; exit 1; }
 
-name="SessionViewer-$version-arm64.dmg"
+appName=$(plutil -extract CFBundleDisplayName raw Resources/Info.plist)
+name="${appName// /}-$version-arm64.dmg"
 cat >> "$notes" <<END
 
 ---

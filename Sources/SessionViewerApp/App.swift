@@ -2,7 +2,7 @@ import SwiftUI
 import SessionUI
 
 #if !arch(arm64)
-#error("Session Viewer requires Apple silicon (arm64).")
+#error("Claude Session Viewer requires Apple silicon (arm64).")
 #endif
 
 @main struct SessionViewerApp: App {
@@ -14,7 +14,7 @@ import SessionUI
     var scheme: ColorScheme? { theme == "dark" ? .dark : theme == "light" ? .light : nil }
 
     var body: some Scene {
-        Window("会话查看器",id:"viewer") {
+        Window(Viewer.appName,id:"viewer") {
             Viewer(model:model).frame(minWidth:740,minHeight:460).preferredColorScheme(scheme)
         }
         .windowStyle(.hiddenTitleBar)
