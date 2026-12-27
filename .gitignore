@@ -1,6 +1,51 @@
+# Local Claude Code records and backups
 /session/
-.DS_Store
+*.jsonl
+/.claude/
+/.codex/
+/.local-backups/
+*.bundle
 
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Signing credentials and local secrets
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+*.p8
+*.keychain-db
+*.cer
+*.csr
+*.keystore
+.netrc
+.npmrc
+id_rsa*
+id_ed25519*
+
+# macOS and Xcode
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# SwiftPM and distribution
 .build/
-/dist/
 .swiftpm/
+/dist/
+*.app/
+*.dSYM/
+*.dmg
+*.dmg.sha256
+*.zip
+*.tar.gz
+*.tgz
+
+# Temporary diagnostics
+*.log
+*.tmp

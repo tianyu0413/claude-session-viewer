@@ -1,52 +1,94 @@
-# 会话查看器
+<p align="center">
+  <img src="docs/images/icon.png" width="96" alt="">
+</p>
+<h1 align="center">Session Viewer</h1>
+<p align="center">Apple Silicon · macOS 14+ · SwiftUI + AppKit · MIT</p>
 
-在 Mac 上只读浏览 Claude Code 的本地历史记录。原生版使用 SwiftUI 与 AppKit，无需 Python、浏览器或本地服务器。这是独立的第三方项目。
+**简体中文** · [English](README.en.md)
+
+在 Mac 上离线回看 Claude Code 的历史会话。按项目找回之前讨论过的方案，直接阅读 Markdown、表格和代码，下次打开时接着上次的位置读。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark.png">
+  <img src="docs/images/light.png" alt="会话查看器按项目列出历史记录，右侧显示照片时间线的分组表格和 Swift 代码">
+</picture>
+
+[浅色截图](docs/images/light.png) · [深色截图](docs/images/dark.png) · 截图中的项目和会话均为虚构示例。
 
 ## 快速开始
 
-需要 macOS 14 或更高版本，以及支持 Swift 5.10 或更高版本的 Xcode 或 Command Line Tools。首次构建需要从 GitHub 获取 Swift Markdown 和 cmark。
+仅支持搭载 **Apple 芯片（M1 及后续型号）** 且运行 macOS 14 或更高版本的 Mac。
+
+从源码构建需要带有 Swift 5.10 或更高版本的 Xcode 或 Command Line Tools。请使用原生 arm64 终端，关闭 Rosetta 转译。首次构建会联网下载 Swift Markdown 和 cmark。在项目根目录运行以下命令。
 
 ```sh
-git clone https://github.com/tianyu0413/session-viewer.git
-cd session-viewer
 scripts/build.sh
 open dist/SessionViewer.app
 ```
 
-## 使用
+应用采用本地临时签名，未经 Apple 公证。可选运行 `scripts/install.sh` 重新构建并安装到 `/Applications`。
 
-本机构建的应用采用临时签名，未做 Apple 公证。应用不会自动联网或修改会话文件。主动点击网页链接会调用默认浏览器，外部图片不会自动下载。
+首次打开时，从侧边栏展开项目并选择会话。只需阅读已有记录，无需启动 Claude 或登录账号。此独立第三方工具仅支持 Claude Code，不支持发消息或继续执行任务。
 
-- 默认使用官方目录。若通过 Finder 启动，应用通常不会继承终端设置的 `CLAUDE_CONFIG_DIR`，可在侧栏菜单选择自定义目录。
-- 从项目的 `dist/` 运行时，“本地备份”可直接读取项目下的 `session/`。移至其他位置后可选择备份目录，选中包含 `projects/` 的根目录或 `projects/` 本身。目录和选中记录的路径保存在本机用户偏好中。
-- 每个数据源分别记住上次选中的会话和折叠的项目。最近 100 个会话的阅读位置和展开状态保存在本机偏好设置中，不保存消息正文。刷新时优先按原消息恢复，找不到原消息时按卷动距离恢复。
-- 同名项目会显示上级目录。若发现无法读取的文件或项目，鼠标悬停在侧栏底部的警告图标上可查看跳过数量和部分名称。单行 JSON 损坏时仍会继续读取其余行。
-- 用 ⌘⇧F 搜索标题、首条消息或工作目录。⌘F 查找已展开正文，⌘R 刷新，⌘= 和 ⌘- 调整字号，⌘0 重置，⌘, 打开设置。
-- 连续的工具调用和思考过程合并为摘要，点按摘要再点按具体项目可查看详情。代码在正文内折行，点按代码块左上角的语言名称可在独立窗口按原宽查看。点按文件链接只复制路径。
-- 只显示活跃分支。未记录消息 UUID 或不符合 Claude Code 格式的记录可能无法显示。语法高亮基于正则，超过 10 万 UTF-16 单元的代码不着色。
-- 使用顶部的左右箭头在已浏览的会话间切换。点按项目名折叠会话列表，悬停查看会话时间、轮数和首条消息。仅支持 Claude Code 记录，聊天和协作标签暂不可用。
+## 选择记录来源
 
-### 构建与验证
+点击侧边栏搜索框下方的数据源菜单切换目录。
 
-各脚本从仓库根目录调用。
+| 来源 | 如何使用 |
+| --- | --- |
+| 官方目录 | 默认读取 `~/.claude/projects/`。若进程收到 `CLAUDE_CONFIG_DIR`，则读取该目录下的 `projects/`。 |
+| 本地备份 | 从仓库的 `dist/` 启动时，默认查找 `session/projects/`。应用移到其他位置后，可点「选择备份目录…」。 |
+| 自定义目录 | 点「选择自定义目录…」，选取包含 `projects/` 的目录或直接选取 `projects/`。 |
 
-```sh
-scripts/build.sh            # 构建 dist/SessionViewer.app
-scripts/check.sh            # 合成样本、分支、缓存、文件路径及语法规则检查
-scripts/build_dmg.sh        # 构建应用和本地 DMG
-scripts/install.sh          # 可选，将应用安装到 /Applications
-```
+例如，记录位于 `Backup/projects/Atlas/demo.jsonl` 时，选择 `Backup` 或 `projects`。请保留项目子目录。备份需自行准备，应用只负责读取。
 
-`SessionCore` 负责文件、索引与会话解析，`SessionUI` 提供可嵌入的会话视图，`SessionViewerApp` 提供窗口、设置和快捷键。两个库可作为本地 Swift Package 产品使用。会话数据不会打包到应用中。
+<details>
+<summary>没有会话记录？用一条虚构消息试读</summary>
 
-## 旧版 Web 应用
-
-旧版已停止维护。可在单独的目录中恢复源码，个人会话数据不包含在仓库中。
+在终端运行以下命令，把打印出的目录粘贴到「选择自定义目录…」的 ⌘⇧G 输入框中，展开 Atlas 并选择会话。
 
 ```sh
-git clone --branch web-final --single-branch https://github.com/tianyu0413/session-viewer.git session-viewer-web
+demo=$(mktemp -d)
+mkdir -p "$demo/projects/Atlas"
+echo '{"type":"user","uuid":"demo-1","message":{"content":"如何按日期整理照片？"}}' > "$demo/projects/Atlas/demo.jsonl"
+echo "$demo"
 ```
 
-## 许可证
+</details>
 
-本项目的原生版和历史 Web 版均采用 [MIT 许可证](LICENSE)。第三方依赖沿用各自的许可证。
+**没找到会话？** 从 Finder 启动时可能读不到终端的环境变量，试试手动选目录并按 ⌘R。已归档会话默认隐藏，可在设置中开启。若侧边栏底部出现警告图标，悬停查看跳过的项目或文件。
+
+## 阅读与搜索
+
+- 点按工具调用摘要可逐层展开详情。点代码块左上角的语言名，在单独窗口查看不折行的代码。
+- 每个数据源分别记住选中的会话和折叠的项目。最近 100 个会话会保留阅读位置和展开状态。
+- 只显示会话的活跃分支。缺少消息 UUID 或格式不兼容的记录可能无法完整显示。
+
+| 快捷键 | 操作 |
+| --- | --- |
+| ⌘⇧F | 搜索标题、首条消息的前 200 个字符和工作目录 |
+| ⌘F | 在当前会话已展开的正文中查找 |
+| ⌘R | 重新扫描记录 |
+| ⌥⌘S | 显示或隐藏侧边栏 |
+| ⌘= / ⌘- / ⌘0 | 放大、缩小或恢复默认字号 |
+| ⌘, | 设置外观、字号、归档会话和系统上下文 |
+
+## 隐私
+
+应用只读访问会话文件，不上传记录，不自动加载远程图片。点击网页链接会打开默认浏览器，点击文件链接会把路径复制到剪贴板。本机偏好设置会保存目录、会话路径和阅读状态，不保存消息正文或工具输出。分享截图前请检查侧边栏、文件路径及代码内容。
+
+若存在 Claude 桌面端索引，应用还会读取标题、归档状态及部分账号标识。官方目录对应 `~/Library/Application Support/Claude/claude-code-sessions/`，备份和自定义目录对应 `projects/` 旁的 `claude-code-sessions/`。分享截图时请关闭「会话信息」。
+
+## 开发
+
+`SessionCore` 负责扫描、索引和解析，`SessionUI` 提供可嵌入的阅读视图，`SessionViewerApp` 管理窗口、设置和快捷键。前两个模块可作为 Swift Package 库单独使用，见[集成示例](docs/DEVELOPMENT.md)。
+
+运行 `scripts/check.sh` 验证合成样本，运行 `scripts/build_dmg.sh` 生成 arm64 版 DMG 和 SHA-256 校验文件。发布前运行 `scripts/prepare_release.sh`，并按[打包与发布指南](docs/RELEASING.md)单独复核隐私。
+
+需要在 macOS 15 和 26 上验证时，可在 GitHub Actions 中手动运行 [macOS checks](.github/workflows/ci.yml)。推送和拉取请求不会触发 CI。
+
+旧版 Web 已停止维护，可在包含完整历史的本地仓库中通过 `web-final` 标签查看。
+
+[贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [更新日志](CHANGELOG.md) · [MIT 许可证](LICENSE)
+
+本项目的原生版和历史 Web 版均采用 MIT 许可证，第三方依赖沿用各自的许可证。

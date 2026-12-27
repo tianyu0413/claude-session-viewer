@@ -133,7 +133,7 @@ func projectScan() async throws {
         _ = try await store.scan(source)
         preconditionFailure("A missing root should be reported")
     } catch is CocoaError {}
-    for (i,path) in ["/work/tools", "/home/tools", "/work/tools", "/work/other"].enumerated() {
+    for (i,path) in ["/work/tools", "/studio/tools", "/work/tools", "/work/other"].enumerated() {
         let folder = source.projects.appendingPathComponent("p\(i)")
         try fm.createDirectory(at:folder,withIntermediateDirectories:true)
         let row: JSON = ["uuid":"u","type":"user","cwd":path,"message":["content":"hello"]]
@@ -145,7 +145,7 @@ func projectScan() async throws {
     precondition(result.skipped.map(\.lastPathComponent) == ["broken.jsonl"])
     precondition(result.sessions.count == 4)
     let groups = ProjectGroup.group(result.sessions)
-    precondition(Set(groups.map(\.title)) == ["work/tools","home/tools","other"])
+    precondition(Set(groups.map(\.title)) == ["work/tools","studio/tools","other"])
     try fm.removeItem(at:broken)
     let next = try await store.scan(source)
     precondition(next.skipped.isEmpty && next.sessions.count == 4)

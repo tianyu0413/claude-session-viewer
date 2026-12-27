@@ -1,10 +1,14 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+if [[ $(uname -m) != arm64 ]]; then
+    echo "Session Viewer requires Apple silicon. Run Terminal natively without Rosetta." >&2
+    exit 1
+fi
 action=$1
 shift
 # Some CLT installations retain an older private interface after a Swift update.
-interface="$(xcode-select -p)/usr/lib/swift/pm/ManifestAPI/PackageDescription.swiftmodule/$(uname -m)-apple-macos"
+interface="$(xcode-select -p)/usr/lib/swift/pm/ManifestAPI/PackageDescription.swiftmodule/arm64-apple-macos"
 if [[ -f "$interface.private.swiftinterface" && -f "$interface.swiftinterface" ]] &&
    grep -q 'enum SwiftLanguageMode' "$interface.swiftinterface" &&
    ! grep -q 'enum SwiftLanguageMode' "$interface.private.swiftinterface"; then
