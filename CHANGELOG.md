@@ -2,14 +2,21 @@
 
 ## 未发布 · Unreleased
 
-- 应用更名为 Claude Session Viewer，换用暖白底橙色书签图标，沿用原有偏好设置和阅读进度。
-- 侧边栏顶部显示应用名称和项目菜单，移除未启用的模式切换和重复的搜索按钮。搜索框和 ⌘⇧F 快捷键保留。
-- 按数据源保存选中的会话，仍可恢复旧版记录的上次选择。
-- 应用版本号统一从 `VERSION` 读取，构建时自动写入应用的 `Info.plist`。
+## 1.0.2 · 2026-12-27
 
-The app is now called Claude Session Viewer and has a new orange bookmark icon. Existing preferences and reading positions carry over. The sidebar header replaces the inactive mode selector and duplicate search button with the app name and project menu. The search field and ⌘⇧F shortcut remain available.
+### 简体中文
 
-Session selections are saved per source, with support for restoring the previous global selection. The build reads the app version from `VERSION` and writes it to the bundled `Info.plist`.
+- 首次提供 DMG 安装包和 SHA-256 校验文件。无需编译，即可在 Apple 芯片 Mac 上离线阅读 Claude Code 会话和本地备份。
+- Session Viewer 更名为 Claude Session Viewer，换用橙色书签图标。升级后保留原有偏好设置和阅读进度。
+- 切换官方目录、本地备份和自定义目录时，分别回到上次选中的会话。
+- 侧边栏顶部改为应用名称和项目菜单，移除未启用的模式切换和重复的搜索按钮。仍可用 ⌘⇧F 搜索会话。
+
+### English
+
+- This first DMG release includes a SHA-256 checksum. Read Claude Code sessions and local backups offline on your Apple silicon Mac without compiling the app.
+- Session Viewer is now Claude Session Viewer, with a new orange bookmark icon. Your preferences and reading positions carry over.
+- Switching between the default folder, a local backup and a custom folder restores the last conversation selected in each source.
+- The sidebar now shows the app name and project menu. We removed the inactive mode switcher and duplicate search button. Press ⌘⇧F to search sessions.
 
 ## 1.0.1 · 2026-12-27
 

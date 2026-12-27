@@ -3,6 +3,11 @@
 </p>
 <h1 align="center">Claude Session Viewer</h1>
 <p align="center">Apple Silicon · macOS 14+ · SwiftUI + AppKit · MIT</p>
+<p align="center">
+  <strong><a href="https://github.com/tianyu0413/claude-session-viewer/releases/download/v1.0.2/ClaudeSessionViewer-1.0.2-arm64.dmg">Download for Mac (DMG)</a></strong> ·
+  <a href="https://github.com/tianyu0413/claude-session-viewer/releases/download/v1.0.2/ClaudeSessionViewer-1.0.2-arm64.dmg.sha256">SHA-256</a> ·
+  <a href="https://github.com/tianyu0413/claude-session-viewer/releases/tag/v1.0.2">v1.0.2 release notes</a>
+</p>
 
 [简体中文](README.md) · **English**
 
@@ -19,18 +24,29 @@ This independent project is unaffiliated with and not endorsed by Anthropic.
 
 ## Quick start
 
-Claude Session Viewer requires a Mac with **Apple silicon (M1 or later)** running macOS 14 or later.
+Requires **Apple silicon (M1 or later)** and macOS 14 or later. The DMG works without Xcode. **The interface is in Simplified Chinese.**
 
-To build from source, use Xcode or Command Line Tools with Swift 5.10 or later. Run Terminal natively in arm64 mode with Rosetta disabled. The first build downloads Swift Markdown and cmark. From the root of your source checkout, run these commands.
+1. Download the DMG and SHA-256 file above into the same folder. Open Terminal in that folder, run `shasum -a 256 -c ClaudeSessionViewer-1.0.2-arm64.dmg.sha256` and check for `OK`.
+2. Open the DMG, drag **Claude Session Viewer** into Applications, then eject the disk image.
+3. Open the app from Applications, expand a project in the sidebar and select a conversation. To read a backup, choose **选择备份目录…** from the source menu.
+
+The app is ad hoc signed and has not been notarized by Apple. macOS may block the first launch. The checksum only verifies file integrity. Check the download source and review [Apple’s security guidance](https://support.apple.com/en-us/102445).
+
+The viewer reads existing Claude Code records without launching Claude or signing in. It cannot send messages or resume tasks.
+
+<details>
+<summary>Build from source</summary>
+
+Use Xcode or Command Line Tools with Swift 5.10 or later. Run Terminal natively in arm64 mode with Rosetta disabled. The first build downloads Swift Markdown and cmark. From the root of your source checkout, run these commands.
 
 ```sh
 scripts/build.sh
 open "dist/Claude Session Viewer.app"
 ```
 
-The app is ad hoc signed and has not been notarized by Apple. Optionally, run `scripts/install.sh` to rebuild and install it in `/Applications`.
+Optionally, run `scripts/install.sh` to rebuild and install it in `/Applications`.
 
-Expand a project in the sidebar and select a conversation. **The interface is in Simplified Chinese.** The viewer reads existing Claude Code records without launching Claude or signing in. It cannot send messages or resume tasks.
+</details>
 
 ## Choose a data source
 

@@ -3,6 +3,11 @@
 </p>
 <h1 align="center">Claude Session Viewer</h1>
 <p align="center">Apple Silicon · macOS 14+ · SwiftUI + AppKit · MIT</p>
+<p align="center">
+  <strong><a href="https://github.com/tianyu0413/claude-session-viewer/releases/download/v1.0.2/ClaudeSessionViewer-1.0.2-arm64.dmg">下载 Mac 版 DMG</a></strong> ·
+  <a href="https://github.com/tianyu0413/claude-session-viewer/releases/download/v1.0.2/ClaudeSessionViewer-1.0.2-arm64.dmg.sha256">SHA-256</a> ·
+  <a href="https://github.com/tianyu0413/claude-session-viewer/releases/tag/v1.0.2">v1.0.2 发布说明</a>
+</p>
 
 **简体中文** · [English](README.en.md)
 
@@ -19,18 +24,29 @@
 
 ## 快速开始
 
-仅支持搭载 **Apple 芯片（M1 及后续型号）** 且运行 macOS 14 或更高版本的 Mac。
+仅支持搭载 **Apple 芯片（M1 及后续型号）** 且运行 macOS 14 或更高版本的 Mac。安装 DMG 无需 Xcode。
 
-从源码构建需要带有 Swift 5.10 或更高版本的 Xcode 或 Command Line Tools。请使用原生 arm64 终端，关闭 Rosetta 转译。首次构建会联网下载 Swift Markdown 和 cmark。在项目根目录运行以下命令。
+1. 将上方的 DMG 和 SHA-256 校验文件下载到同一目录。在该目录打开终端，运行 `shasum -a 256 -c ClaudeSessionViewer-1.0.2-arm64.dmg.sha256`，确认结果为 `OK`。
+2. 打开 DMG，将 **Claude Session Viewer** 拖入「应用程序」，推出磁盘映像。
+3. 从「应用程序」打开，展开侧边栏中的项目并选择会话。要阅读备份，点数据源菜单中的「选择备份目录…」。
+
+应用采用临时签名，未经 Apple 公证。macOS 可能阻止首次打开。校验值只能检查文件是否一致。请先确认下载来源，参阅 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)。
+
+应用只读本地的 Claude Code 记录，无需启动 Claude 或登录账号，不支持发消息或继续执行任务。
+
+<details>
+<summary>从源码构建</summary>
+
+需要带有 Swift 5.10 或更高版本的 Xcode 或 Command Line Tools。请使用原生 arm64 终端，关闭 Rosetta 转译。首次构建会联网下载 Swift Markdown 和 cmark。在项目根目录运行以下命令。
 
 ```sh
 scripts/build.sh
 open "dist/Claude Session Viewer.app"
 ```
 
-应用采用本地临时签名，未经 Apple 公证。可选运行 `scripts/install.sh` 重新构建并安装到 `/Applications`。
+可选运行 `scripts/install.sh` 重新构建并安装到 `/Applications`。
 
-首次打开时，在侧边栏展开项目并选择会话。应用只读本地的 Claude Code 记录，无需启动 Claude 或登录账号，不支持发消息或继续执行任务。
+</details>
 
 ## 选择记录来源
 
