@@ -67,8 +67,9 @@ import SessionCore
                 back.removeAll { !valid.contains($0) }
                 forward.removeAll { !valid.contains($0) }
                 let saved = UserDefaults.standard.dictionary(forKey:"sourceSelections")
-                let path = saved?[next.projects.path] as? String ?? UserDefaults.standard.string(forKey:"lastSession")
-                let wanted = selection?.path ?? path
+                // select() saves a legacy choice only if it belongs to this source.
+                let wanted = selection?.path ?? (saved?[next.projects.path] as? String)
+                    ?? UserDefaults.standard.string(forKey:"lastSession")
                 let match = items.first { $0.id.path == wanted }
                 if let match, let loaded, loaded.id == match.id, loaded.modified == match.modified,
                    loaded.byteCount == match.byteCount, !messages.isEmpty {
@@ -114,9 +115,6 @@ import SessionCore
                 saved[root] = session.id.path
                 UserDefaults.standard.set(saved,forKey:"sourceSelections")
             }
-        }
-        if UserDefaults.standard.string(forKey:"lastSession") != session.id.path {
-            UserDefaults.standard.set(session.id.path,forKey:"lastSession")
         }
         loadTask = Task {
             do {

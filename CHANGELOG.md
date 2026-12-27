@@ -2,6 +2,11 @@
 
 ## 未发布 · Unreleased
 
+- 按数据源保存选中的会话，仍可恢复旧版记录的上次选择。
+- 应用版本号统一从 `VERSION` 读取，构建时自动写入应用的 `Info.plist`。
+
+Session selections are saved per source, with support for restoring the previous global selection. The build reads the app version from `VERSION` and writes it to the bundled `Info.plist`.
+
 ## 1.0.1 · 2026-12-27
 
 - 完善中英文使用说明，加入深浅色演示截图、贡献指南和安全反馈说明。

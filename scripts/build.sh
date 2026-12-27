@@ -19,8 +19,7 @@ cp -X .build/release/SessionViewer "$app/Contents/MacOS/"
 strip -S "$app/Contents/MacOS/SessionViewer"
 nm -ap "$app/Contents/MacOS/SessionViewer" | awk '$5 == "SO" || $5 == "OSO" { found = 1 } END { exit found }' ||
     { echo "Could not verify that the release executable has no debug map" >&2; exit 1; }
-cp -X Resources/Info.plist "$app/Contents/"
-plutil -replace CFBundleShortVersionString -string "$version" "$app/Contents/Info.plist"
+plutil -insert CFBundleShortVersionString -string "$version" -o "$app/Contents/Info.plist" Resources/Info.plist
 cp -X LICENSE Resources/AppIcon.icns .build/checkouts/swift-markdown/{LICENSE,NOTICE}.txt \
     .build/checkouts/swift-cmark/COPYING "$app/Contents/Resources/"
 chmod u+w "$app/Contents/Resources/"*

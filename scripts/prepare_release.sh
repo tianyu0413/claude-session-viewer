@@ -13,8 +13,6 @@ if git rev-parse --verify --quiet "refs/tags/$tag" >/dev/null &&
     echo "Version already tagged on a different commit. Choose a new VERSION." >&2
     exit 1
 fi
-[[ $(plutil -extract CFBundleShortVersionString raw Resources/Info.plist) == "$version" ]] ||
-    { echo "VERSION and Info.plist disagree" >&2; exit 1; }
 mkdir -p .build
 notes=.build/release-notes.md
 awk -v version="$version" '

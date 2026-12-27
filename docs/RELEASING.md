@@ -30,7 +30,7 @@ shasum -a 256 -c "SessionViewer-$(cat ../VERSION)-arm64.dmg.sha256"
 
 推送和拉取请求不会触发 CI。需要跨版本验证时，在 GitHub Actions 中选择 [macOS checks](../.github/workflows/ci.yml) → **Run workflow**，选择要验证的分支。工作流在 macOS 15 和 26 上测试并核对 DMG，不上传文件或创建 Release。
 
-1. 选取未使用过的 `X.Y.Z` 版本号，更新 `VERSION` 和 [Info.plist](../Resources/Info.plist) 的 `CFBundleShortVersionString`，递增 `CFBundleVersion`。把「未发布」中的本次变更移到形如 `## X.Y.Z · YYYY-MM-DD` 的二级标题下，用列表记录变更。
+1. 在 [VERSION](../VERSION) 中填写未使用过的 `X.Y.Z` 版本号。构建脚本会将它写入应用的 `CFBundleShortVersionString`。在 [Info.plist](../Resources/Info.plist) 中只需递增构建号 `CFBundleVersion`。把「未发布」中的本次变更移到形如 `## X.Y.Z · YYYY-MM-DD` 的二级标题下，用列表记录变更。
 2. 从已审查的 `main` 提交干净检出，在本地运行 `scripts/prepare_release.sh`。检查发布说明和 DMG，核对图标与 Applications 快捷方式，使用虚构会话验证阅读、搜索和备份切换。
 3. 确认分发前的隐私检查通过。在同一提交创建带注释的 `vX.Y.Z` 标签，仅推送该标签。不要移动历史标签。
 4. 在 GitHub Releases 中选择该标签，填入 `.build/release-notes.md` 的内容，手动上传本次核验过的 DMG 和同名 `.sha256` 文件。保存为草稿，下载附件并复核校验值与本地文件一致，再选择 **Publish release**。
@@ -51,7 +51,7 @@ Build the arm64-only DMG in a native terminal on Apple silicon. The script uses 
 
 Pushes and pull requests do not trigger CI. For optional checks on macOS 15 and 26, select **macOS checks** → **Run workflow** in GitHub Actions and choose a branch. The workflow verifies the DMG without uploading files or creating a release.
 
-Choose an unused version, update `VERSION` and both version fields in `Resources/Info.plist`, then add a matching changelog section. Run `scripts/prepare_release.sh` from a clean checkout of the reviewed commit on `main`. Test the mounted app with fictional data and complete the privacy review. Push an annotated `vX.Y.Z` tag for that same commit. Keep earlier tags intact.
+Set `VERSION` to an unused `X.Y.Z` version. The build writes it to the app’s `CFBundleShortVersionString`. Increment the build number (`CFBundleVersion`) in `Resources/Info.plist` and add a matching changelog section. Run `scripts/prepare_release.sh` from a clean checkout of the reviewed commit on `main`. Test the mounted app with fictional data and complete the privacy review. Push an annotated `vX.Y.Z` tag for that same commit. Keep earlier tags intact.
 
 In GitHub Releases, select that tag, paste the contents of `.build/release-notes.md`, attach the verified local DMG and its checksum, then save the draft. Download the attachments and compare the checksum with your local copy before choosing **Publish release**.
 

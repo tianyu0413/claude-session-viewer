@@ -40,7 +40,7 @@ struct Theme {
         "lit": .night(.systemOrange,0xe0b56b), "str": .adaptive(0xa74236,0xa8c58b),
         "com": .night(.secondaryLabelColor,0x8f8c83), "fn": .adaptive(0x215b82,0x8cb4e0),
         "builtin": .night(.systemTeal,0xc3a3e6), "num": .adaptive(0x935313,0xe0b56b),
-        "key": .night(.systemBlue,0xe6c27a), "var": .night(.systemBlue,0xc3a3e6),
+        "var": .night(.systemBlue,0xc3a3e6),
         "meta": .night(.systemIndigo,0xa6a39a), "ins": .night(.systemGreen,0xa8d39b),
         "del": .night(.systemRed,0xf0a090), "tag": .night(.systemPurple,0xe08a6b),
         "attr": .night(.systemTeal,0xe6c27a)

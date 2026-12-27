@@ -2,10 +2,6 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 version=$(cat VERSION)
-if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-    echo "VERSION must be X.Y.Z" >&2
-    exit 1
-fi
 
 # Build in an empty folder. Never package an existing dist/ or its contents.
 mkdir -p dist .build

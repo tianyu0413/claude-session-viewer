@@ -20,9 +20,8 @@ package final class Transcript {
     var mono: NSFont { .monospacedSystemFont(ofSize: size - 2, weight: .regular) }
 
     func put(_ text: String, font: NSFont? = nil, color: NSColor = .ink,
-             background: NSColor? = nil, action: ReaderAction? = nil, hint: String? = nil) {
+             action: ReaderAction? = nil, hint: String? = nil) {
         var attrs: [NSAttributedString.Key:Any] = [.font: font ?? body, .foregroundColor: color]
-        if let background { attrs[.backgroundColor] = background }
         if let action {
             attrs[.link] = "viewer:\(actions.count)"
             attrs[.cursor] = NSCursor.pointingHand
