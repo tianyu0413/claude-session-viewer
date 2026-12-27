@@ -13,8 +13,6 @@
 
 Read Claude Code conversations offline on your Mac. Find a past decision by project, review Markdown tables and code, then pick up where you left off.
 
-This independent project is unaffiliated with and not endorsed by Anthropic.
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark.png">
   <img src="docs/images/light.png" alt="Claude Session Viewer showing a project sidebar, a table of photo grouping rules and a Swift code sample">
@@ -28,11 +26,19 @@ Requires **Apple silicon (M1 or later)** and macOS 14 or later. The DMG works wi
 
 1. Download the DMG and SHA-256 file above into the same folder. Open Terminal in that folder, run `shasum -a 256 -c ClaudeSessionViewer-1.0.2-arm64.dmg.sha256` and check for `OK`.
 2. Open the DMG, drag **Claude Session Viewer** into Applications, then eject the disk image.
-3. Open the app from Applications, expand a project in the sidebar and select a conversation. To read a backup, choose **选择备份目录…** from the source menu.
-
-The app is ad hoc signed and has not been notarized by Apple. macOS may block the first launch. The checksum only verifies file integrity. Check the download source and review [Apple’s security guidance](https://support.apple.com/en-us/102445).
+3. Double-click **Claude Session Viewer** in Applications. Once it opens, expand a project in the sidebar and select a conversation. To read a backup, choose **选择备份目录…** from the source menu.
 
 The viewer reads existing Claude Code records without launching Claude or signing in. It cannot send messages or resume tasks.
+
+**If macOS blocks the first launch**
+
+The app is ad hoc signed and has not been notarized by Apple. If macOS only says it cannot verify the developer or check the app for malware, dismiss the alert. **Continue only if you trust the source and are sure the file is intact.** The command above checks the download. Opening the app requires no additional Terminal commands.
+
+1. Go to **System Settings → Privacy & Security** and scroll down to **Security**.
+2. Find **Claude Session Viewer** and click **Open Anyway**. On some macOS versions, click **Open** first, then **Open Anyway**.
+3. Authenticate if prompted and confirm that you want to open the app. You can usually double-click it on subsequent launches.
+
+**Stop the installation** if macOS says the app is damaged, will harm your Mac, or contains malware. See [Apple’s security guidance](https://support.apple.com/en-us/102445).
 
 <details>
 <summary>Build from source</summary>

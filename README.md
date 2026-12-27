@@ -13,8 +13,6 @@
 
 在 Mac 上离线回看 Claude Code 的历史会话。按项目找回之前讨论过的方案，直接阅读 Markdown、表格和代码，下次打开时接着上次的位置读。
 
-本项目由第三方独立开发，与 Anthropic 无隶属关系，也未获其背书。
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark.png">
   <img src="docs/images/light.png" alt="Claude Session Viewer 按项目列出历史会话，右侧显示照片时间线的分组表格和 Swift 代码">
@@ -28,11 +26,19 @@
 
 1. 将上方的 DMG 和 SHA-256 校验文件下载到同一目录。在该目录打开终端，运行 `shasum -a 256 -c ClaudeSessionViewer-1.0.2-arm64.dmg.sha256`，确认结果为 `OK`。
 2. 打开 DMG，将 **Claude Session Viewer** 拖入「应用程序」，推出磁盘映像。
-3. 从「应用程序」打开，展开侧边栏中的项目并选择会话。要阅读备份，点数据源菜单中的「选择备份目录…」。
-
-应用采用临时签名，未经 Apple 公证。macOS 可能阻止首次打开。校验值只能检查文件是否一致。请先确认下载来源，参阅 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)。
+3. 在「应用程序」中双击 **Claude Session Viewer**。打开后，展开侧边栏中的项目并选择会话。要阅读备份，点数据源菜单中的「选择备份目录…」。
 
 应用只读本地的 Claude Code 记录，无需启动 Claude 或登录账号，不支持发消息或继续执行任务。
+
+**如果 macOS 阻止首次打开**
+
+应用采用临时签名，未经 Apple 公证。如果 macOS 仅提示无法验证开发者或无法检查应用是否含有恶意软件，请关闭提示。**仅在确认来源可信且文件未被篡改时继续**。上面的命令只用于校验文件，打开应用无需额外的终端命令。
+
+1. 前往「系统设置」→「隐私与安全性」，向下滚动到「安全性」。
+2. 找到 **Claude Session Viewer**，点击「仍要打开」。部分 macOS 版本需先点「打开」，再点「仍要打开」。
+3. 按提示验证身份并确认打开。之后通常可以直接双击启动。
+
+如果系统提示应用已损坏、会损坏电脑或检测到恶意软件，**请停止安装**。参阅 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)。
 
 <details>
 <summary>从源码构建</summary>
