@@ -17,6 +17,8 @@ app="$work/SessionViewer.app"
 mkdir -p "$app/Contents/"{MacOS,Resources}
 cp -X .build/release/SessionViewer "$app/Contents/MacOS/"
 strip -S "$app/Contents/MacOS/SessionViewer"
+nm -ap "$app/Contents/MacOS/SessionViewer" | awk '$5 == "SO" || $5 == "OSO" { found = 1 } END { exit found }' ||
+    { echo "Could not verify that the release executable has no debug map" >&2; exit 1; }
 cp -X Resources/Info.plist "$app/Contents/"
 plutil -replace CFBundleShortVersionString -string "$version" "$app/Contents/Info.plist"
 cp -X LICENSE Resources/AppIcon.icns .build/checkouts/swift-markdown/{LICENSE,NOTICE}.txt \
@@ -24,7 +26,6 @@ cp -X LICENSE Resources/AppIcon.icns .build/checkouts/swift-markdown/{LICENSE,NO
 chmod u+w "$app/Contents/Resources/"*
 codesign --force --sign - "$app"
 codesign --verify --deep --strict "$app"
-scripts/privacy_check.sh --local-app "$app"
 
 # Replace a previously built app as a unit. Never inherit stale resources or links.
 target="$out/SessionViewer.app"

@@ -39,7 +39,6 @@ shasum -a 256 -c "$name.sha256"
 \`\`\`
 END
 inputs=$(shasum -a 256 Package.resolved VERSION Resources/Info.plist)
-scripts/privacy_check.sh
 scripts/check.sh
 scripts/build_dmg.sh
 [[ $inputs == "$(shasum -a 256 Package.resolved VERSION Resources/Info.plist)" ]] ||

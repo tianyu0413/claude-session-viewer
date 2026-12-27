@@ -83,7 +83,7 @@ When available, the viewer also reads titles, archive flags and partial account 
 
 `SessionCore` scans, indexes and parses records. `SessionUI` provides an embeddable reader. Both are Swift Package libraries. `SessionViewerApp` manages windows, settings and shortcuts. See the [integration examples](docs/DEVELOPMENT.md).
 
-Run `scripts/check.sh` for checks with synthetic data or `scripts/build_dmg.sh` to create an arm64 disk image and a SHA-256 checksum. The first packaging run downloads and verifies Gitleaks. Run `scripts/prepare_release.sh` before release. See the [release guide](docs/RELEASING.md).
+Run `scripts/check.sh` for checks with synthetic data or `scripts/build_dmg.sh` to create an arm64 disk image and a SHA-256 checksum. Before releasing, run `scripts/prepare_release.sh` and complete the separate privacy review in the [release guide](docs/RELEASING.md).
 
 The retired web viewer remains available under the `web-final` tag in a checkout with the full history.
 

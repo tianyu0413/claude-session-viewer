@@ -6,13 +6,13 @@
 
 - 完善中英文使用说明，加入深浅色演示截图、贡献指南和安全反馈说明。
 - 扩展 Git 忽略规则，减少误提交会话记录、本地配置和构建产物的风险。
-- 从空目录组装应用，关闭发布构建的调试信息，检查签名后的可执行文件是否包含本机路径。
+- 从空目录组装应用，关闭发布构建的调试信息，确认可执行文件不含调试映射。
 - DMG 文件名包含处理器架构，随附 SHA-256 校验文件。打包后只读挂载，核对签名、应用内容及安装快捷方式。
-- 增加 Git 历史、暂存区与工作区的隐私检查，覆盖已删除文件和改名记录。
+- 移除项目专用的隐私扫描脚本，改为推送和发布前单独审查源码、提交历史与分发文件。
 - 仅支持 Apple 芯片（arm64），在 macOS 15 和 26 上自动测试。修复 macOS 15 创建 DMG 时不支持卷名参数的问题。
 - 创建 Release 草稿需手动触发，上传任务只使用测试通过的文件。
 
-Session Viewer now targets Apple silicon only. Disk image creation works with the tools on macOS 15. Release builds omit local debug paths. Packaging checks the signed app inside the final disk image and generates a SHA-256 checksum. The new privacy checks also cover deleted Git history entries and staged changes.
+Session Viewer now targets Apple silicon only. Disk image creation works with the tools on macOS 15. Release builds omit debug maps. Packaging checks the signed app inside the final disk image and generates a SHA-256 checksum. Privacy review of source, history and release files is now separate from builds and CI.
 
 ## 1.0.0 · 2026-12-27
 

@@ -83,7 +83,7 @@ echo "$demo"
 
 `SessionCore` 负责扫描、索引和解析，`SessionUI` 提供可嵌入的阅读视图，`SessionViewerApp` 管理窗口、设置和快捷键。前两个模块可作为 Swift Package 库单独使用，见[集成示例](docs/DEVELOPMENT.md)。
 
-运行 `scripts/check.sh` 验证合成样本，运行 `scripts/build_dmg.sh` 生成 arm64 版 DMG 和 SHA-256 校验文件。首次打包会下载并校验 Gitleaks。发布前运行 `scripts/prepare_release.sh`，详见[打包与发布](docs/RELEASING.md)。
+运行 `scripts/check.sh` 验证合成样本，运行 `scripts/build_dmg.sh` 生成 arm64 版 DMG 和 SHA-256 校验文件。发布前运行 `scripts/prepare_release.sh`，并按[打包与发布指南](docs/RELEASING.md)单独复核隐私。
 
 旧版 Web 已停止维护，可在包含完整历史的本地仓库中通过 `web-final` 标签查看。
 

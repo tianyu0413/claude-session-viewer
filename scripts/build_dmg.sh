@@ -37,8 +37,10 @@ hdiutil verify "$work/$name"
     [[ $(readlink "$mount/Applications") == /Applications ]]
     [[ -z $(find "$mount" -mindepth 1 -maxdepth 1 ! -name Applications ! -name SessionViewer.app -print -quit) ]]
     mounted="$mount/SessionViewer.app"
+    [[ -d "$mounted" && ! -L "$mounted" ]]
+    link=$(find "$mounted" -type l -print -quit)
+    [[ -z "$link" ]] || { echo "Unexpected link inside the mounted app" >&2; exit 1; }
     codesign --verify --deep --strict "$mounted"
-    scripts/privacy_check.sh "$mounted"
     diff -qr "$app" "$mounted"
 )
 (

@@ -18,7 +18,7 @@ git diff --check
 
 一次聚焦一个问题，说明复现步骤、预期与实际结果以及验证环境。提交前用 `git diff --cached` 检查暂存内容。不要强制添加真实 JSONL、个人配置、凭据或构建产物。涉及敏感信息的问题请遵循[安全反馈指南](SECURITY.md)。
 
-推送前运行 `scripts/privacy_check.sh`。改动检查逻辑时，另运行 `scripts/test_privacy.sh`，它会在临时仓库测试暂存区和已删除的历史记录。首次检查需要下载校验过的 Gitleaks。参与讨论请遵守[行为准则](CODE_OF_CONDUCT.md)。
+推送前按[发布指南](docs/RELEASING.md)复核将公开的提交、作者信息和截图。构建与 CI 不会代你完成隐私审查。参与讨论请遵守[行为准则](CODE_OF_CONDUCT.md)。
 
 ## Development workflow
 
@@ -30,4 +30,4 @@ Follow the [English setup guide](README.en.md) and run the commands above from t
 
 Keep changes focused. Include reproduction steps, expected and actual behavior, and your test environment. Review `git diff --cached` before committing. Never force-add personal records, credentials, local settings or build products. Follow the [security guide](SECURITY.md) for sensitive reports.
 
-Run `scripts/privacy_check.sh` before pushing. For changes to the scanner, run `scripts/test_privacy.sh` to exercise staged and deleted data in a temporary repository. The first check downloads and verifies Gitleaks. Follow the [code of conduct](CODE_OF_CONDUCT.md).
+Before pushing, review outgoing commits, author details and screenshots as described in the [release guide](docs/RELEASING.md). Builds and CI do not perform this privacy review. Follow the [code of conduct](CODE_OF_CONDUCT.md).
